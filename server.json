@@ -8,12 +8,12 @@
     "url": "https://github.com/agent-passport-system/agent-passport-mcp",
     "source": "github"
   },
-  "version": "8.1.2",
+  "version": "8.1.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "agent-passport-system-mcp",
-      "version": "8.1.2",
+      "version": "8.1.3",
       "transport": {
         "type": "stdio"
       }

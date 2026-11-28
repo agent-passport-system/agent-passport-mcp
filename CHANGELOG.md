@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.1.3 (2026-11-28)
+
+Security dependency update. No tool inputs change.
+
+### Fixed
+
+- `agent-passport-system` goes from ^8.2.0 to ^8.2.2, which fixes GHSA-2c53-8hjg-gfx6 in the SDK. `aps_aggregate_settlement` and `aps_verify_settlement` pass receipts, periods and records from tool arguments to the settlement functions, which accepted a timestamp that names no real instant and then skipped their period checks. With SDK 8.2.2 such a value is rejected.
+
 ## 8.1.2 (2026-11-28)
 
 Security dependency update. No tool inputs change.
