@@ -12,7 +12,7 @@ Enforcement and accountability layer for AI agents. Bring your own identity. 154
 npx agent-passport-system-mcp
 ```
 
-agent-passport-system-mcp 8.1.1, 8.1.0, 8.0.0 and 7.0.0 target SDK 8.x. The 6.x line targets SDK 6.x, and 5.0.2 targets SDK 5.x.
+agent-passport-system-mcp 8.1.2, 8.1.1, 8.1.0, 8.0.0 and 7.0.0 target SDK 8.x. The 6.x line targets SDK 6.x, and 5.0.2 targets SDK 5.x.
 
 The default profile is `full`, all 154 tools. Set `APS_PROFILE=essential` for a 28-tool slim profile covering the primitives most integrations need (identity, delegation, enforcement, commerce, reputation). The count is what `tools/list` returns and includes `list_profiles`, which every profile exposes.
 
@@ -364,7 +364,7 @@ Layer 1: Agent Passport Protocol (Ed25519 identity)
 
 ## Links
 
-- npm SDK: [agent-passport-system](https://www.npmjs.com/package/agent-passport-system) (v8.1.1)
+- npm SDK: [agent-passport-system](https://www.npmjs.com/package/agent-passport-system) (v8.2.0)
 - Python SDK: [agent-passport-system](https://pypi.org/project/agent-passport-system/) (v4.3.0)
 - Rust SDK: [agent-passport-system](https://crates.io/crates/agent-passport-system) (v0.3.0; library crate `agent_passport`)
 - Go SDK: [agent-passport-go](https://pkg.go.dev/github.com/aeoess/agent-passport-go) (v0.7.0; `go get github.com/aeoess/agent-passport-go@v0.7.0`)
