@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.1.2 (2026-11-28)
+
+Security dependency update. No tool inputs change.
+
+### Fixed
+
+- `agent-passport-system` goes from ^8.0.0 to ^8.2.0, which fixes GHSA-249c-xcw2-fj8c in the SDK. `create_policy_context`, `create_v2_delegation`, `supersede_v2_delegation`, `create_outcome_record`, `define_emergency_pathway`, `activate_emergency` and `create_artifact_provenance` pass `valid_until` to the SDK's `createPolicyContext`, which accepted a value it could not read and then skipped its ordering check and lifetime cap. With 8.2.0 such a value is refused and the tool returns an error.
+
 ## 8.1.1 (2026-11-04)
 
 Dependency security update, plus one display fix merged after 8.1.0. No tool inputs change.
