@@ -9,7 +9,7 @@ build/
 .smithery/
 
 # ─────────────────────────────────────────────────
-# AEOESS drift prevention — never commit these patterns.
+# Drift prevention — never commit these patterns.
 # These complement the pre-commit hook and CI scan.
 # ─────────────────────────────────────────────────
 specs/cc-prompts/

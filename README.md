@@ -12,7 +12,7 @@ Enforcement and accountability layer for AI agents. Bring your own identity. 154
 npx agent-passport-system-mcp
 ```
 
-agent-passport-system-mcp 8.1.3, 8.1.2, 8.1.1, 8.1.0, 8.0.0 and 7.0.0 target SDK 8.x. The 6.x line targets SDK 6.x, and 5.0.2 targets SDK 5.x.
+agent-passport-system-mcp 8.1.4, 8.1.3, 8.1.2, 8.1.1, 8.1.0, 8.0.0 and 7.0.0 target SDK 8.x. The 6.x line targets SDK 6.x, and 5.0.2 targets SDK 5.x.
 
 The default profile is `full`, all 154 tools. Set `APS_PROFILE=essential` for a 28-tool slim profile covering the primitives most integrations need (identity, delegation, enforcement, commerce, reputation). The count is what `tools/list` returns and includes `list_profiles`, which every profile exposes.
 
@@ -101,7 +101,7 @@ Every tool carries MCP annotations. **Read-only** means the tool writes no file,
 | `issue_passport` | Issue Agent Passport |  |  | yes | Issue a complete agent passport with keys, signed passport, attestation summary, and optional values floor in a single call. |
 | `list_issuance_records` | List Issuance Records | yes |  |  | List all stored issuance records with their passport grades. |
 | `rotate_key` | Rotate Agent Key | yes |  |  | Rotate an agent's Ed25519 key. |
-| `verify_issuer` | Verify Passport Issuer Signature | yes |  |  | Verify that a passport was officially issued by AEOESS. |
+| `verify_issuer` | Verify Passport Issuer Signature | yes |  |  | Checks whether a passport carries a valid issuer countersignature against the published issuer public key used by this server. |
 | `verify_rotation_chain` | Verify Key Rotation Chain | yes |  |  | Verify all rotation signatures in a DID document's rotation log. |
 
 ### Delegation and escalation: 10 tools
@@ -226,7 +226,7 @@ Every tool carries MCP annotations. **Read-only** means the tool writes no file,
 
 | Tool | Title | Read-only | Destructive | Network | Description |
 |------|-------|-----------|-------------|---------|-------------|
-| `commerce_preflight` | Commerce Preflight (Moved to Gateway) | yes |  |  | [moved to gateway in SDK 3.3.0] The 6-gate commerce preflight orchestration moved out of the SDK and MCP into the AEOESS gateway. |
+| `commerce_preflight` | Commerce Preflight (Moved to Gateway) | yes |  |  | [moved to gateway in SDK 3.3.0] The 6-gate commerce preflight orchestration moved out of the SDK and MCP into the hosted APS gateway. |
 | `get_commerce_spend` | Get Commerce Spend | yes |  |  | Get spend analytics for a commerce delegation. |
 | `request_human_approval` | Build Human Approval Request | yes |  |  | Create an approval request record for a high-value purchase without notifying a human or storing the request. |
 

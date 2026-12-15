@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.1.4 (2026-12-15)
+
+Wording and catalog metadata. No tool inputs or behavior change.
+
+### Changed
+
+- `verify_issuer` and `issue_passport` no longer describe the issuer countersignature as issuance by AEOESS. The description and results now say what the check establishes: whether the issuer countersignature verifies against the published APS issuer public key used by this server. A failed check no longer says "Do not trust", and a missing countersignature no longer claims the passport is self-signed.
+- `commerce_preflight` refers to the hosted APS gateway.
+- `glama.json` names the author as Tymofii Pidlisnyi (Agent Passport System).
+
+The signed issuer identifier `aeoess`, the issuer public key and the environment variable names are unchanged, so passports issued earlier still verify.
+
 ## 8.1.3 (2026-11-28)
 
 Security dependency update. No tool inputs change.

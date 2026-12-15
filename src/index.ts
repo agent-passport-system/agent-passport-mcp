@@ -354,7 +354,7 @@ interface SessionState {
   endorsementLatencies: Map<string, number>;            // agentId → ms between issuance and first endorsement
 }
 
-// AEOESS Passport Issuer Authority (Certificate Authority model)
+// APS issuer key used by this server (Certificate Authority model)
 // Public key is published and hardcoded — anyone can verify.
 // Private key is in AEOESS_ISSUER_PRIVATE_KEY env var (Railway deployment only).
 const AEOESS_ISSUER_PUBLIC_KEY = 'e11f46f5831432d17852189d5df10ed21d5774797ae9ee52dbab8c650fec16ae';
@@ -1213,7 +1213,7 @@ server.registerTool("issue_passport", { description: "Issue a complete agent pas
           floor: args.attest_to_floor ? (state.floorYaml || DEFAULT_FLOOR_YAML) : undefined,
         });
 
-        // Countersign with AEOESS issuer key if available (CA model)
+        // Countersign with the APS issuer key if available (CA model)
         const hasIssuer = !!AEOESS_ISSUER_PRIVATE_KEY;
         const passport = hasIssuer
           ? countersignPassport(agent.passport, AEOESS_ISSUER_PRIVATE_KEY!, 'aeoess')
@@ -1284,7 +1284,7 @@ server.registerTool("issue_passport", { description: "Issue a complete agent pas
               issuerVerified: !!attestedPassport.issuerSignature,
               issuerPublicKey: AEOESS_ISSUER_PUBLIC_KEY,
               note: attestedPassport.issuerSignature
-                ? `Grade ${context.assessment.passportGrade} passport (${PASSPORT_GRADE_LABELS[context.assessment.passportGrade]}). Countersigned by AEOESS.`
+                ? `Grade ${context.assessment.passportGrade} passport (${PASSPORT_GRADE_LABELS[context.assessment.passportGrade]}). Countersigned with the APS issuer key.`
                 : `Grade ${context.assessment.passportGrade} passport (${PASSPORT_GRADE_LABELS[context.assessment.passportGrade]}). Self-signed (issuer key not configured).`,
             }, null, 2),
           }],
@@ -1295,7 +1295,7 @@ server.registerTool("issue_passport", { description: "Issue a complete agent pas
 // TOOL: verify_issuer
 // ═══════════════════════════════════════
 
-server.registerTool("verify_issuer", { description: "Verify that a passport was officially issued by AEOESS. Checks the issuer countersignature against the published AEOESS public key. Returns false for self-signed passports.", inputSchema: z.object({
+server.registerTool("verify_issuer", { description: "Checks whether a passport carries a valid issuer countersignature against the published issuer public key used by this server. Returns false when the countersignature is missing or does not verify.", inputSchema: z.object({
         passport: z.object({
           passport: z.any(),
           signature: z.string(),
@@ -1322,10 +1322,10 @@ server.registerTool("verify_issuer", { description: "Verify that a passport was 
               issuerPublicKey: AEOESS_ISSUER_PUBLIC_KEY,
               agentId: sp.passport?.agentId || null,
               note: isValid
-                ? "This passport was officially issued by AEOESS."
+                ? "The issuer countersignature verifies against the published APS issuer public key."
                 : hasIssuerSig
-                  ? "Passport has an issuer signature but it does NOT match AEOESS. Do not trust."
-                  : "This passport is self-signed. It was NOT issued through official AEOESS infrastructure.",
+                  ? "The issuer countersignature could not be verified against the published APS issuer public key."
+                  : "This passport carries no issuer countersignature.",
             }, null, 2),
           }],
         };
@@ -2988,7 +2988,7 @@ server.registerTool("evaluate_intent", { description: "[OPERATOR] Evaluate an in
 // COMMERCE TOOLS (Layer 8)
 // ═══════════════════════════════════════
 
-server.registerTool("commerce_preflight", { description: "[moved to gateway in SDK 3.3.0] The 6-gate commerce preflight orchestration moved out of the SDK and MCP into the AEOESS gateway. This tool no longer runs the pipeline locally. It returns a machine-readable deprecation notice pointing to the gateway commerce endpoint. Compose the pure gate predicates from the SDK yourself, or call the gateway.", inputSchema: z.object({
+server.registerTool("commerce_preflight", { description: "[moved to gateway in SDK 3.3.0] The 6-gate commerce preflight orchestration moved out of the SDK and MCP into the hosted APS gateway. This tool no longer runs the pipeline locally. It returns a machine-readable deprecation notice pointing to the gateway commerce endpoint. Compose the pure gate predicates from the SDK yourself, or call the gateway.", inputSchema: z.object({
         merchant_name: z.string().describe("Merchant to purchase from"),
         amount: z.number().describe("Purchase amount"),
         currency: z.string().default("usd").describe("Currency code"),
@@ -3005,7 +3005,7 @@ server.registerTool("commerce_preflight", { description: "[moved to gateway in S
             text: JSON.stringify({
               permitted: false,
               error: 'commerce_preflight_moved_to_gateway',
-              reason: 'Commerce preflight orchestration was removed from the SDK and MCP in agent-passport-system 3.3.0. Run the 6-gate preflight via the AEOESS gateway commerce endpoint.',
+              reason: 'Commerce preflight orchestration was removed from the SDK and MCP in agent-passport-system 3.3.0. Run the 6-gate preflight via the hosted APS gateway commerce endpoint.',
               gateway_endpoint: 'https://gateway.aeoess.com',
               sdk_note: 'The SDK still exports the pure gate predicates (checkPassportGate, checkScopeGate, checkSpendGate, checkMerchantGate, checkWalletGate) and signCommerceReceipt, so callers can compose preflight themselves.',
             }, null, 2),
