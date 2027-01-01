@@ -1,8 +1,8 @@
 # agent-passport-system-mcp
 
-> Model Context Protocol server exposing every APS protocol primitive as an MCP tool. LLM-facing agents call these tools to issue passports, build delegations, verify receipts, evaluate governance, compose identity chains. Apache-2.0.
+> Open source reference MCP server for the Agent Passport System. It runs on the user's computer and lets an MCP client call APS functions: create keys, issue, check and revoke delegations, and sign and check records. It needs no account or hosted service, and it does not check calls to other tools. Apache-2.0.
 
-This is a 1:1 adapter on top of the `agent-passport-system` SDK. If it is in the SDK public API, it is a tool here.
+The tools call the `agent-passport-system` SDK. They cover a part of the SDK's public API. Twelve of the 154 tools only return an error saying the operation was removed or moved.
 
 ## Wave 1 accountability primitives
 
@@ -25,7 +25,7 @@ Ed25519 ActionReceipt, AuthorityBoundaryReceipt, CustodyReceipt, ContestabilityR
 - Python SDK: https://github.com/agent-passport-system/agent-passport-python
 - Rust SDK: https://crates.io/crates/agent-passport-system
 - Go SDK: https://github.com/agent-passport-system/agent-passport-go
-- Remote MCP: https://github.com/agent-passport-system/agent-passport-remote-mcp (Railway-deployed, mcp.aeoess.com)
+- Remote MCP: https://github.com/agent-passport-system/agent-passport-remote-mcp (source for running your own)
 - Website: https://aeoess.com
 - Full project reference: https://agent-passport.org/llms-full.txt
 - Security advisories: https://github.com/agent-passport-system/agent-passport-mcp/security/advisories
